@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>pfeodrippe</groupId>
+  <groupId>io.github.hive-agi</groupId>
   <artifactId>recife</artifactId>
   <version>0.23.0</version>
   <name>recife</name>
   <description/>
-  <url>https://github.com/pfeodrippe/recife</url>
+  <url>https://github.com/hive-agi/recife</url>
   <licenses>
     <license>
       <name>The MIT License</name>
@@ -63,6 +63,11 @@
       <version>0.2.0</version>
     </dependency>
     <dependency>
+      <groupId>io.github.hive-agi</groupId>
+      <artifactId>tla-edn</artifactId>
+      <version>0.33.0</version>
+    </dependency>
+    <dependency>
       <groupId>org.clj-commons</groupId>
       <artifactId>claypoole</artifactId>
       <version>1.2.2</version>
@@ -96,11 +101,6 @@
       <groupId>quil</groupId>
       <artifactId>quil</artifactId>
       <version>3.1.0</version>
-    </dependency>
-    <dependency>
-      <groupId>pfeodrippe</groupId>
-      <artifactId>tla-edn</artifactId>
-      <version>0.33.0</version>
     </dependency>
     <dependency>
       <groupId>medley</groupId>
