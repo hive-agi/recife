@@ -887,8 +887,12 @@
     (simulate-assert result)))
 
 (deftest eventually-property-violation-is-explained
-  (let [result {:trace [[0 {:done false}] [1 {:done false}]]
-                :trace-info {:violation {:type :back-to-state :state-number 1}}}
-        property {:property [:eventually {:type :invoke :bindings {}
-                                          :function (fn [_] false)}]}]
-    (is (true? (:violated? (trace/check-temporal-property result property))))))
+  (let [result (r/run-model {}
+                            #{ch6-threads-2/thread
+                              ch6-threads-2/at-most-one-critical
+                              ch6-threads-2/no-livelocks}
+                            (merge default-options
+                                   {:tlc-args ["-lncheck" "final"]}))]
+    (is (true? (get-in result
+                       [:experimental :violated-temporal-properties
+                        ::ch6-threads-2/no-livelocks :violated?])))))
