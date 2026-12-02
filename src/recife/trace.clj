@@ -70,10 +70,12 @@
 
 (defmethod parse-tla :default
   [value]
-  (throw (ex-info "Unknown tla identifier"
-                  {:identifier (:type value)
-                   :error :__NOT_IMPLEMENTED
-                   :value value})))
+  (if-let [values (:values value)]
+    (parse-tla (merge values (select-keys value [:env])))
+    (throw (ex-info "Unknown tla identifier"
+                    {:identifier (:type value)
+                     :error :__NOT_IMPLEMENTED
+                     :value value}))))
 
 (defn -not
   [env child-fn]
