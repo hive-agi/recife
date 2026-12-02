@@ -12,6 +12,7 @@
    [hillel.ch6-threads-2 :as ch6-threads-2]
    [hillel.ch6-threads-3 :as ch6-threads-3]
    [recife.core :as r]
+   [recife.trace :as trace]
    matcher-combinators.test)
   (:import
    (lambdaisland.deep_diff2.diff_impl Mismatch Deletion Insertion)))
@@ -884,3 +885,10 @@
                            #:hillel.ch6-threads-3{:no-livelocks {:violated? true}}}}
            result))
     (simulate-assert result)))
+
+(deftest eventually-property-violation-is-explained
+  (let [result {:trace [[0 {:done false}] [1 {:done false}]]
+                :trace-info {:violation {:type :back-to-state :state-number 1}}}
+        property {:property [:eventually {:type :invoke :bindings {}
+                                          :function (fn [_] false)}]}]
+    (is (true? (:violated? (trace/check-temporal-property result property))))))
